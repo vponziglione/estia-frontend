@@ -1,59 +1,103 @@
-# CrmImmobiliareFrontend
+# Estia frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Interfaccia web di **Estia**, un CRM pensato per le agenzie immobiliari
+indipendenti: gestione di contatti, immobili e trattative, matching
+automatico tra clienti e immobili, calendario degli appuntamenti.
 
-## Development server
+Il backend (API REST) si trova nel repository
+[estia-backend](https://github.com/vponziglione/estia-backend).
 
-To start a local development server, run:
+## Anteprima
+
+![Dashboard](docs/dashboard.png)
+
+<p>
+  <img src="docs/Calendario 7.png" alt="Calendario" width="49%">
+  <img src="docs/Matching 6.png" alt="Matching" width="49%">
+</p>
+
+## Funzionalità
+
+- **Autenticazione** con JWT: login, rotte protette da guard, token allegato
+  automaticamente a ogni richiesta e ritorno al login quando la sessione scade
+- **Dashboard** con statistiche reali, trattative più recenti e pannelli
+  rapidi per contatti e immobili con ricerca in tempo reale
+- **Contatti e immobili**: lista, dettaglio, creazione, modifica e
+  disattivazione, con avvisi sui possibili doppioni
+- **Trattative** con stati di avanzamento (lead, visita fissata, offerta,
+  chiusa) modificabili direttamente dalla lista
+- **Matching**: dato un contatto, mostra gli immobili compatibili per budget,
+  zona e tipologia
+- **Calendario** mensile per creare ed eliminare appuntamenti
+- **Permessi per ruolo**: le azioni riservate all'admin di agenzia (ad esempio
+  l'eliminazione) sono visibili solo a chi può eseguirle
+
+## Stack
+
+Angular · TypeScript · componenti standalone · signal (change detection
+zoneless) · Angular Router con lazy loading · HttpClient con interceptor
+funzionali · CSS con custom properties
+
+## Requisiti
+
+- [Node.js](https://nodejs.org) (versione LTS)
+- Angular CLI: `npm install -g @angular/cli`
+- Il backend in esecuzione su `http://localhost:8080`
+
+## Avvio in locale
 
 ```bash
+git clone https://github.com/vponziglione/estia-frontend.git
+cd estia-frontend
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+L'applicazione è raggiungibile su `http://localhost:4200`.
 
-## Code scaffolding
+L'indirizzo del backend si configura in `src/environments/environment.ts`:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```ts
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080/api'
+};
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Primo accesso
 
-```bash
-ng generate --help
+Non esiste una pagina di registrazione: il primo utente si crea con una
+chiamata all'API del backend (`POST /api/auth/registrazione`, con nome, email
+e password). Per renderlo admin di agenzia, imposta il ruolo
+`ADMIN_AGENZIA` direttamente sul database.
+
+## Struttura del progetto
+
+```
+src/app/
+├── core/
+│   ├── guards/         # protezione delle rotte private
+│   ├── interceptors/   # token JWT e gestione sessione scaduta
+│   ├── layout/         # sidebar e area contenuti
+│   ├── models/         # interfacce TypeScript (Contatto, Immobile, ...)
+│   └── services/       # chiamate HTTP verso le API
+└── features/
+    ├── auth/           # login
+    ├── dashboard/
+    ├── contatti/
+    ├── immobili/
+    ├── trattative/
+    ├── matching/
+    └── calendario/
 ```
 
-## Building
+## Scelte tecniche
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Struttura per feature**: ogni sezione ha i propri componenti; ciò che è
+  trasversale (autenticazione, modelli, layout) sta in `core/`
+- **Signal e change detection zoneless**: lo stato dei componenti è reattivo
+  senza dipendere da Zone.js
+- **Lazy loading**: ogni pagina viene scaricata solo quando serve
+- **Design tokens**: colori e raggi sono variabili CSS centralizzate in
+  `styles.css`, così la palette del brand si cambia in un punto solo
+- **Icone SVG inline** che ereditano il colore del testo, senza librerie esterne
