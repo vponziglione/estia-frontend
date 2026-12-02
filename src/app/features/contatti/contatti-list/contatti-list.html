@@ -1,0 +1,59 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Contatti</h1>
+    <div class="header-actions">
+      <a routerLink="/contatti/nuovo" class="btn-primary">+ Nuovo Contatto</a>
+      <button (click)="logout()" class="btn-secondary">Esci</button>
+    </div>
+  </header>
+
+  @if (caricamento()) {
+  <p class="stato-messaggio">Caricamento in corso...</p>
+  }
+
+  @if (errore()) {
+  <p class="stato-messaggio errore">{{ errore() }}</p>
+  }
+
+  @if (!caricamento() && contatti().length === 0) {
+  <p class="stato-messaggio">Nessun contatto trovato.</p>
+  }
+
+  @if (!caricamento() && contatti().length > 0) {
+  <table class="tabella">
+    <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Telefono</th>
+      <th>Tipo</th>
+      <th>Zona</th>
+      <th>Budget</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @for (contatto of contatti(); track contatto.id) {
+    <tr>
+      <td>{{ contatto.nome }}</td>
+      <td>{{ contatto.telefono }}</td>
+      <td>{{ contatto.tipo }}</td>
+      <td>{{ contatto.zonaPreferita || '-' }}</td>
+      <td>
+        @if (contatto.budgetMin && contatto.budgetMax) {
+        {{ contatto.budgetMin }}€ - {{ contatto.budgetMax }}€
+        } @else {
+        -
+        }
+      </td>
+      <td class="azioni">
+        <a [routerLink]="['/contatti', contatto.id]">Dettaglio</a>
+        @if (authService.isAdmin()) {
+        <button (click)="eliminaContatto(contatto.id)" class="btn-elimina">Elimina</button>
+        }
+      </td>
+    </tr>
+    }
+    </tbody>
+  </table>
+  }
+</div>

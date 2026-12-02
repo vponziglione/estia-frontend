@@ -1,0 +1,82 @@
+<div class="form-page">
+  <div class="form-card">
+    <h1>{{ idEsistente ? 'Modifica Contatto' : 'Nuovo Contatto' }}</h1>
+
+    @if (errore()) {
+    <div class="messaggio errore">{{ errore() }}</div>
+    }
+
+    @if (avviso()) {
+    <div class="messaggio avviso">
+      {{ avviso() }}
+      <button type="button" (click)="vaiAllaLista()" class="link-inline">Torna alla lista</button>
+    </div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nome">Nome *</label>
+          <input type="text" id="nome" name="nome" [(ngModel)]="contatto.nome" required />
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Telefono *</label>
+          <input type="text" id="telefono" name="telefono" [(ngModel)]="contatto.telefono" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="codiceFiscale">Codice Fiscale</label>
+          <input type="text" id="codiceFiscale" name="codiceFiscale" [(ngModel)]="contatto.codiceFiscale" />
+        </div>
+
+        <div class="form-group">
+          <label for="tipo">Tipo *</label>
+          <select id="tipo" name="tipo" [(ngModel)]="contatto.tipo" required>
+            @for (t of tipiContatto; track t) {
+            <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="budgetMin">Budget Minimo (€)</label>
+          <input type="number" id="budgetMin" name="budgetMin" [(ngModel)]="contatto.budgetMin" />
+        </div>
+
+        <div class="form-group">
+          <label for="budgetMax">Budget Massimo (€)</label>
+          <input type="number" id="budgetMax" name="budgetMax" [(ngModel)]="contatto.budgetMax" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="zonaPreferita">Zona Preferita</label>
+          <input type="text" id="zonaPreferita" name="zonaPreferita" [(ngModel)]="contatto.zonaPreferita" />
+        </div>
+
+        <div class="form-group">
+          <label for="tipoImmobileCercato">Tipo Immobile Cercato</label>
+          <select id="tipoImmobileCercato" name="tipoImmobileCercato" [(ngModel)]="contatto.tipoImmobileCercato">
+            <option [value]="undefined">-- Nessuna preferenza --</option>
+            @for (t of tipiImmobile; track t) {
+            <option [value]="t">{{ t }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/contatti" class="btn-secondary">Annulla</a>
+        <button type="submit" [disabled]="caricamento()" class="btn-primary">
+          {{ caricamento() ? 'Salvataggio...' : 'Salva' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

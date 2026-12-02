@@ -1,0 +1,59 @@
+<div class="page-container">
+  @if (caricamento()) {
+  <p class="stato-messaggio">Caricamento...</p>
+  }
+
+  @if (errore()) {
+  <p class="stato-messaggio errore">{{ errore() }}</p>
+  }
+
+  @if (!caricamento() && contatto(); as c) {
+  <div class="dettaglio-card">
+    <header class="dettaglio-header">
+      <h1>{{ c.nome }}</h1>
+      <span class="badge">{{ c.tipo }}</span>
+    </header>
+
+    <div class="dettaglio-grid">
+      <div class="campo">
+        <span class="label">Telefono</span>
+        <span class="valore">{{ c.telefono }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Codice Fiscale</span>
+        <span class="valore">{{ c.codiceFiscale || '-' }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Zona Preferita</span>
+        <span class="valore">{{ c.zonaPreferita || '-' }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Tipo Immobile Cercato</span>
+        <span class="valore">{{ c.tipoImmobileCercato || '-' }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Budget</span>
+        <span class="valore">
+            @if (c.budgetMin && c.budgetMax) {
+              {{ c.budgetMin }}€ - {{ c.budgetMax }}€
+            } @else {
+              -
+            }
+          </span>
+      </div>
+    </div>
+
+    <div class="dettaglio-actions">
+      <a routerLink="/contatti" class="btn-secondary">Torna alla lista</a>
+      <a [routerLink]="['/contatti', c.id, 'modifica']" class="btn-primary">Modifica</a>
+      @if (authService.isAdmin()) {
+      <button (click)="eliminaContatto()" class="btn-elimina">Elimina</button>
+      }
+    </div>
+  </div>
+  }
+</div>

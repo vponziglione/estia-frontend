@@ -1,0 +1,56 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Immobili</h1>
+    <div class="header-actions">
+      <a routerLink="/immobili/nuovo" class="btn-primary">+ Nuovo Immobile</a>
+    </div>
+  </header>
+
+  @if (caricamento()) {
+  <p class="stato-messaggio">Caricamento in corso...</p>
+  }
+
+  @if (errore()) {
+  <p class="stato-messaggio errore">{{ errore() }}</p>
+  }
+
+  @if (!caricamento() && immobili().length === 0) {
+  <p class="stato-messaggio">Nessun immobile trovato.</p>
+  }
+
+  @if (!caricamento() && immobili().length > 0) {
+  <table class="tabella">
+    <thead>
+    <tr>
+      <th>Indirizzo</th>
+      <th>Zona</th>
+      <th>Prezzo</th>
+      <th>Tipo</th>
+      <th>Stato</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @for (immobile of immobili(); track immobile.id) {
+    <tr>
+      <td>{{ immobile.indirizzo }}</td>
+      <td>{{ immobile.zona }}</td>
+      <td>{{ immobile.prezzo | number:'1.0-0' }}€</td>
+      <td>{{ immobile.tipo }}</td>
+      <td>
+              <span class="badge-stato" [class]="statoClasse(immobile.stato)">
+                {{ immobile.stato }}
+              </span>
+      </td>
+      <td class="azioni">
+        <a [routerLink]="['/immobili', immobile.id]">Dettaglio</a>
+        @if (authService.isAdmin()) {
+        <button (click)="eliminaImmobile(immobile.id)" class="btn-elimina">Elimina</button>
+        }
+      </td>
+    </tr>
+    }
+    </tbody>
+  </table>
+  }
+</div>

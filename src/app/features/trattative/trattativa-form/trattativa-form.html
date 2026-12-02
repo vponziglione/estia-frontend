@@ -1,0 +1,38 @@
+<div class="form-page">
+  <div class="form-card">
+    <h1>Nuova Trattativa</h1>
+
+    @if (errore()) {
+    <div class="messaggio errore">{{ errore() }}</div>
+    }
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="contatto">Contatto *</label>
+        <select id="contatto" name="contatto" [(ngModel)]="contattoId" required>
+          <option [ngValue]="null">-- Seleziona un contatto --</option>
+          @for (c of contatti(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nome }} ({{ c.tipo }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="immobile">Immobile *</label>
+        <select id="immobile" name="immobile" [(ngModel)]="immobileId" required>
+          <option [ngValue]="null">-- Seleziona un immobile --</option>
+          @for (i of immobili(); track i.id) {
+          <option [ngValue]="i.id">{{ i.indirizzo }} ({{ i.zona }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/trattative" class="btn-secondary">Annulla</a>
+        <button type="submit" [disabled]="caricamento()" class="btn-primary">
+          {{ caricamento() ? 'Creazione...' : 'Crea Trattativa' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

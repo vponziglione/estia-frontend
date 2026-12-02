@@ -1,0 +1,39 @@
+<div class="login-container">
+  <div class="login-card">
+    <img src="/logo/estia-logo-full.png" alt="Estia" class="login-logo">
+    <p class="subtitle">Accedi al tuo account</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          placeholder="mario@agenzia.it"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+        />
+      </div>
+
+      @if (erroreMessaggio()) {
+      <div class="errore">{{ erroreMessaggio() }}</div>
+      }
+
+      <button type="submit" [disabled]="caricamento()">
+        {{ caricamento() ? 'Accesso in corso...' : 'Accedi' }}
+      </button>
+    </form>
+  </div>
+</div>

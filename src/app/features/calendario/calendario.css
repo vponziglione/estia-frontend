@@ -1,0 +1,265 @@
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem;
+}
+
+.page-header h1 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+}
+
+.calendario-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.calendario-card, .dettaglio-giorno-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+}
+
+.calendario-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.mese-label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.nav-btn {
+  background: var(--neutral-bg);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.nav-btn:hover {
+  background: var(--sidebar-active-bg);
+  color: var(--brand);
+}
+
+.griglia-intestazione {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.giorno-nome {
+  text-align: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.griglia-giorni {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+}
+
+.cella-giorno {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  gap: 0.2rem;
+}
+
+.cella-giorno:hover {
+  background: var(--sidebar-bg-hover);
+}
+
+.numero-giorno {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.cella-giorno.fuori-mese .numero-giorno {
+  color: var(--text-muted);
+}
+
+.cella-giorno.oggi .numero-giorno {
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.cella-giorno.selezionato {
+  background: var(--sidebar-active-bg);
+}
+
+.cella-giorno.selezionato .numero-giorno {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.pallini-appuntamenti {
+  display: flex;
+  gap: 2px;
+}
+
+.pallino {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.dettaglio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.dettaglio-header h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--neutral-bg);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-small {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.mini-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.mini-input {
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.mini-errore {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.mini-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.lista-appuntamenti {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.appuntamento-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.65rem;
+  background: var(--bg-page);
+  border-radius: 8px;
+}
+
+.appuntamento-ora {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand);
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+
+.appuntamento-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.appuntamento-titolo {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.appuntamento-contatto {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.appuntamento-descrizione {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.btn-elimina-mini {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.btn-elimina-mini:hover {
+  color: var(--danger-text);
+}
+
+.nessun-appuntamento {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 1.5rem 0;
+}

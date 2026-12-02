@@ -1,0 +1,55 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Trattative</h1>
+    <a routerLink="/trattative/nuova" class="btn-primary">+ Nuova Trattativa</a>
+  </header>
+
+  @if (caricamento()) {
+  <p class="stato-messaggio">Caricamento in corso...</p>
+  }
+
+  @if (errore()) {
+  <p class="stato-messaggio errore">{{ errore() }}</p>
+  }
+
+  @if (!caricamento() && trattative().length === 0) {
+  <p class="stato-messaggio">Nessuna trattativa trovata.</p>
+  }
+
+  @if (!caricamento() && trattative().length > 0) {
+  <table class="tabella">
+    <thead>
+    <tr>
+      <th>Immobile</th>
+      <th>Contatto</th>
+      <th>Stato</th>
+      <th>Ultimo aggiornamento</th>
+      <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @for (trattativa of trattative(); track trattativa.id) {
+    <tr>
+      <td>{{ trattativa.immobile.indirizzo }}</td>
+      <td>{{ trattativa.contatto.nome }}</td>
+      <td>
+        <select
+          class="select-stato"
+          [class]="statoClasse(trattativa.stato)"
+          (change)="onCambioStato(trattativa, $any($event.target).value)"
+        >
+          @for (s of stati; track s) {
+          <option [value]="s" [selected]="s === trattativa.stato">{{ s }}</option>
+          }
+        </select>
+      </td>
+      <td>{{ trattativa.dataUltimoAggiornamento | date:'dd/MM/yyyy HH:mm' }}</td>
+      <td>
+        <button (click)="eliminaTrattativa(trattativa.id)" class="btn-elimina">Elimina</button>
+      </td>
+    </tr>
+    }
+    </tbody>
+  </table>
+  }
+</div>

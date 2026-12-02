@@ -1,0 +1,68 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Matching</h1>
+    <p class="subtitle">Trova gli immobili compatibili con i criteri di un contatto.</p>
+  </header>
+
+  <div class="selector-card">
+    <label for="contatto">Seleziona un contatto</label>
+    <select id="contatto" [(ngModel)]="contattoSelezionatoId" (ngModelChange)="onCambioContatto()">
+      <option [ngValue]="null">-- Seleziona --</option>
+      @for (c of contatti(); track c.id) {
+      <option [ngValue]="c.id">{{ c.nome }} ({{ c.tipo }})</option>
+      }
+    </select>
+  </div>
+
+  @if (contattoSelezionato(); as contatto) {
+  <div class="criteri-card">
+    <span class="criteri-label">Criteri di ricerca:</span>
+    @if (contatto.zonaPreferita) {
+    <span class="criterio-chip">📍 {{ contatto.zonaPreferita }}</span>
+    }
+    @if (contatto.tipoImmobileCercato) {
+    <span class="criterio-chip">🏠 {{ contatto.tipoImmobileCercato }}</span>
+    }
+    @if (contatto.budgetMin && contatto.budgetMax) {
+    <span class="criterio-chip">💰 {{ contatto.budgetMin | number:'1.0-0' }}€ - {{ contatto.budgetMax | number:'1.0-0' }}€</span>
+    }
+    @if (!contatto.zonaPreferita && !contatto.tipoImmobileCercato && !contatto.budgetMin) {
+    <span class="criterio-chip criterio-vuoto">Nessun criterio specificato — verranno mostrati tutti gli immobili disponibili</span>
+    }
+  </div>
+  }
+
+  @if (caricamento()) {
+  <p class="stato-messaggio">Calcolo del matching in corso...</p>
+  }
+
+  @if (errore()) {
+  <p class="stato-messaggio errore">{{ errore() }}</p>
+  }
+
+  @if (ricercaEffettuata() && !caricamento() && risultati().length === 0) {
+  <p class="stato-messaggio">Nessun immobile compatibile trovato per questo contatto.</p>
+  }
+
+  @if (!caricamento() && risultati().length > 0) {
+  <div class="risultati-grid">
+    @for (immobile of risultati(); track immobile.id) {
+    <a [routerLink]="['/immobili', immobile.id]" class="risultato-card">
+      <div class="risultato-header">
+        <span class="risultato-indirizzo">{{ immobile.indirizzo }}</span>
+        <span class="risultato-prezzo">{{ immobile.prezzo | number:'1.0-0' }}€</span>
+      </div>
+      <div class="risultato-dettagli">
+        <span>{{ immobile.zona }}</span>
+        <span>·</span>
+        <span>{{ immobile.tipo }}</span>
+        @if (immobile.metriQuadri) {
+        <span>·</span>
+        <span>{{ immobile.metriQuadri }} m²</span>
+        }
+      </div>
+    </a>
+    }
+  </div>
+  }
+</div>

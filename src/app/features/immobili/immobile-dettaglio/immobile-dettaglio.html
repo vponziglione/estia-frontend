@@ -1,0 +1,58 @@
+<div class="page-container">
+  @if (caricamento()) {
+  <p class="stato-messaggio">Caricamento...</p>
+  }
+
+  @if (errore()) {
+  <p class="stato-messaggio errore">{{ errore() }}</p>
+  }
+
+  @if (!caricamento() && immobile(); as i) {
+  <div class="dettaglio-card">
+    <header class="dettaglio-header">
+      <h1>{{ i.indirizzo }}</h1>
+      <span class="badge">{{ i.stato }}</span>
+    </header>
+
+    <div class="dettaglio-grid">
+      <div class="campo">
+        <span class="label">Zona</span>
+        <span class="valore">{{ i.zona }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Prezzo</span>
+        <span class="valore">{{ i.prezzo | number:'1.0-0' }}€</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Tipo</span>
+        <span class="valore">{{ i.tipo }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Identificativo Catastale</span>
+        <span class="valore">{{ i.identificativoCatastale || '-' }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Vani</span>
+        <span class="valore">{{ i.numeroVani || '-' }}</span>
+      </div>
+
+      <div class="campo">
+        <span class="label">Metri Quadri</span>
+        <span class="valore">{{ i.metriQuadri || '-' }}</span>
+      </div>
+    </div>
+
+    <div class="dettaglio-actions">
+      <a routerLink="/immobili" class="btn-secondary">Torna alla lista</a>
+      <a [routerLink]="['/immobili', i.id, 'modifica']" class="btn-primary">Modifica</a>
+      @if (authService.isAdmin()) {
+      <button (click)="eliminaImmobile()" class="btn-elimina">Elimina</button>
+      }
+    </div>
+  </div>
+  }
+</div>

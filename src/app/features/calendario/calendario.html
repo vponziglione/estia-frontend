@@ -1,0 +1,95 @@
+<div class="page-container">
+  <header class="page-header">
+    <h1>Calendario</h1>
+  </header>
+
+  <div class="calendario-layout">
+    <div class="calendario-card">
+      <div class="calendario-nav">
+        <button (click)="meseIndietro()" class="nav-btn">←</button>
+        <span class="mese-label">{{ nomiMesi[meseCorrente().getMonth()] }} {{ meseCorrente().getFullYear() }}</span>
+        <button (click)="meseAvanti()" class="nav-btn">→</button>
+      </div>
+
+      <div class="griglia-intestazione">
+        @for (nome of nomiGiorni; track nome) {
+        <div class="giorno-nome">{{ nome }}</div>
+        }
+      </div>
+
+      <div class="griglia-giorni">
+        @for (giorno of giorni(); track giorno.data.getTime()) {
+        <div
+          class="cella-giorno"
+          [class.fuori-mese]="giorno.fuoriMese"
+          [class.oggi]="giorno.oggi"
+          [class.selezionato]="giornoSelezionato()?.toDateString() === giorno.data.toDateString()"
+          (click)="selezionaGiorno(giorno)"
+        >
+          <span class="numero-giorno">{{ giorno.numero }}</span>
+          @if (giorno.appuntamenti.length > 0) {
+          <div class="pallini-appuntamenti">
+            @for (a of giorno.appuntamenti.slice(0, 3); track a.id) {
+            <span class="pallino"></span>
+            }
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="dettaglio-giorno-card">
+      @if (giornoSelezionato(); as giorno) {
+      <div class="dettaglio-header">
+        <h2>{{ giorno.getDate() }} {{ nomiMesi[giorno.getMonth()] }} {{ giorno.getFullYear() }}</h2>
+        <button (click)="apriForm()" class="btn-primary btn-small">+ Appuntamento</button>
+      </div>
+
+      @if (mostraForm()) {
+      <div class="mini-form">
+        @if (errore()) {
+        <div class="mini-errore">{{ errore() }}</div>
+        }
+        <input type="text" placeholder="Titolo appuntamento" [(ngModel)]="nuovoTitolo" class="mini-input">
+        <input type="time" [(ngModel)]="nuovaOra" class="mini-input">
+        <select [(ngModel)]="nuovoContattoId" class="mini-input">
+          <option [ngValue]="null">-- Nessun contatto --</option>
+          @for (c of contatti(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nome }}</option>
+          }
+        </select>
+        <textarea placeholder="Note (opzionale)" [(ngModel)]="nuovaDescrizione" class="mini-input" rows="2"></textarea>
+        <div class="mini-form-actions">
+          <button (click)="mostraForm.set(false)" class="btn-secondary btn-small">Annulla</button>
+          <button (click)="salvaAppuntamento()" class="btn-primary btn-small">Salva</button>
+        </div>
+      </div>
+      }
+
+      <div class="lista-appuntamenti">
+        @for (a of appuntamentiGiornoSelezionato(); track a.id) {
+        <div class="appuntamento-item">
+          <div class="appuntamento-ora">{{ a.dataOra.substring(11, 16) }}</div>
+          <div class="appuntamento-info">
+            <div class="appuntamento-titolo">{{ a.titolo }}</div>
+            @if (a.contatto) {
+            <div class="appuntamento-contatto">{{ a.contatto.nome }}</div>
+            }
+            @if (a.descrizione) {
+            <div class="appuntamento-descrizione">{{ a.descrizione }}</div>
+            }
+          </div>
+          <button (click)="eliminaAppuntamento(a.id)" class="btn-elimina-mini">✕</button>
+        </div>
+        }
+        @if (appuntamentiGiornoSelezionato().length === 0 && !mostraForm()) {
+        <p class="nessun-appuntamento">Nessun appuntamento in questo giorno.</p>
+        }
+      </div>
+      } @else {
+      <p class="nessun-appuntamento">Seleziona un giorno per vedere gli appuntamenti.</p>
+      }
+    </div>
+  </div>
+</div>

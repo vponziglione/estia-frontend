@@ -1,0 +1,129 @@
+<div class="page-container">
+  <header class="page-header">
+    <div>
+      <h1>Buongiorno {{ authService.utenteCorrente()?.nome }}</h1>
+      <p class="subtitle">Ecco una panoramica della tua agenzia oggi.</p>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon icon-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 11h.01M15 11h.01M9 8h.01M15 8h.01"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-label">Immobili totali</div>
+        <div class="stat-value">{{ totaleImmobili() ?? '...' }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon icon-purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19v-1a4 4 0 00-4-4H6a4 4 0 00-4 4v1M11 7a4 4 0 100 8 4 4 0 000-8zM20 19v-1a3.5 3.5 0 00-2.5-3.36M14.5 4.06A3.5 3.5 0 0116 7a3.5 3.5 0 01-1.5 2.94"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-label">Contatti totali</div>
+        <div class="stat-value">{{ totaleContatti() ?? '...' }}</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon icon-orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-5 8l2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-label">Trattative in corso</div>
+        <div class="stat-value">{{ trattativeInCorso() ?? '...' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-card panel-full">
+    <div class="panel-header">
+      <h2 class="section-title">Trattative recenti</h2>
+      <a routerLink="/trattative" class="panel-link">Vedi tutte →</a>
+    </div>
+    <table class="panel-table">
+      <thead>
+      <tr><th>Immobile</th><th>Contatto</th><th>Stato</th><th>Ultimo aggiornamento</th></tr>
+      </thead>
+      <tbody>
+      @for (t of trattativeRecenti; track t.id) {
+      <tr>
+        <td>{{ t.immobile.indirizzo }}</td>
+        <td>{{ t.contatto.nome }}</td>
+        <td><span class="mini-badge" [class]="statoTrattativaClasse(t.stato)">{{ t.stato }}</span></td>
+        <td>{{ t.dataUltimoAggiornamento | date:'dd/MM/yyyy HH:mm' }}</td>
+      </tr>
+      }
+      @if (trattativeRecenti.length === 0) {
+      <tr><td colspan="4" class="panel-empty">Nessuna trattativa trovata</td></tr>
+      }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panels-grid">
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2 class="section-title">Contatti</h2>
+        <a routerLink="/contatti" class="panel-link">Vedi tutti →</a>
+      </div>
+      <div class="panel-toolbar">
+        <input type="text" placeholder="Cerca contatti..." [(ngModel)]="ricercaContatti" class="panel-search">
+        <a routerLink="/contatti/nuovo" class="btn-primary btn-small">+ Nuovo Contatto</a>
+      </div>
+      <table class="panel-table">
+        <thead>
+        <tr><th>Nome</th><th>Telefono</th><th>Tipo</th></tr>
+        </thead>
+        <tbody>
+        @for (c of contattiFiltrati; track c.id) {
+        <tr [routerLink]="['/contatti', c.id]">
+          <td>{{ c.nome }}</td>
+          <td>{{ c.telefono }}</td>
+          <td><span class="mini-badge">{{ c.tipo }}</span></td>
+        </tr>
+        }
+        @if (contattiFiltrati.length === 0) {
+        <tr><td colspan="3" class="panel-empty">Nessun contatto trovato</td></tr>
+        }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2 class="section-title">Immobili</h2>
+        <a routerLink="/immobili" class="panel-link">Vedi tutti →</a>
+      </div>
+      <div class="panel-toolbar">
+        <input type="text" placeholder="Cerca immobili..." [(ngModel)]="ricercaImmobili" class="panel-search">
+        <a routerLink="/immobili/nuovo" class="btn-primary btn-small">+ Nuovo Immobile</a>
+      </div>
+      <table class="panel-table">
+        <thead>
+        <tr><th>Immobile</th><th>Prezzo</th><th>Stato</th></tr>
+        </thead>
+        <tbody>
+        @for (i of immobiliFiltrati; track i.id) {
+        <tr [routerLink]="['/immobili', i.id]">
+          <td>{{ i.indirizzo }}</td>
+          <td>{{ i.prezzo | number:'1.0-0' }}€</td>
+          <td><span class="mini-badge" [class]="statoClasse(i.stato)">{{ i.stato }}</span></td>
+        </tr>
+        }
+        @if (immobiliFiltrati.length === 0) {
+        <tr><td colspan="3" class="panel-empty">Nessun immobile trovato</td></tr>
+        }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
